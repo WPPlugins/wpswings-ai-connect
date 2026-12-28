@@ -1,0 +1,100 @@
+// Permissions screen. Tokens are the shell's CSS variables (admin.scss).
+
+.wps-ai-admin {
+
+	.wps-ai-perm__loading {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		margin: 0;
+		color: var(--wps-ai-muted);
+	}
+
+	.wps-ai-perm__groups,
+	.wps-ai-perm__tools {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.wps-ai-perm__groups {
+		display: grid;
+		gap: 16px;
+	}
+
+	.wps-ai-perm__group {
+		margin: 0;
+		padding: 20px 24px;
+		border: 1px solid var(--wps-ai-border);
+		border-radius: 12px;
+		background: #fff;
+	}
+
+	.wps-ai-perm__group-head {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 12px;
+		margin-bottom: 12px;
+	}
+
+	.wps-ai-perm__group-title {
+		margin: 0;
+		font-size: 16px;
+	}
+
+	.wps-ai-perm__integration {
+		display: block;
+		margin-top: 2px;
+		font-size: 13px;
+		font-weight: 400;
+		color: #50575e;
+	}
+
+	.wps-ai-perm__tool {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto auto;
+		align-items: center;
+		gap: 12px;
+		margin: 0;
+		padding: 10px 0;
+		border-top: 1px solid var(--wps-ai-border);
+	}
+
+	.wps-ai-perm__tool-name {
+		font-weight: 600;
+	}
+
+	.wps-ai-perm__kind,
+	.wps-ai-perm__note {
+		color: var(--wps-ai-muted);
+		font-size: 13px;
+	}
+
+	.wps-ai-perm__actions {
+		margin-top: 20px;
+	}
+
+	@media (max-width: 600px) {
+
+		.wps-ai-perm__tool {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 4px;
+		}
+	}
+
+	.wps-ai-perm__customers {
+		margin-top: 16px;
+		padding: 20px 24px;
+		border: 1px solid var(--wps-ai-border);
+		border-radius: 12px;
+		background: #fff;
+
+		p {
+			max-width: 72ch;
+			margin: 8px 0 0;
+			color: var(--wps-ai-muted);
+		}
+	}
+}

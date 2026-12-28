@@ -1,0 +1,199 @@
+// Admin shell. Tokens: docs/ARCHITECTURE.md, section 13.
+// Fonts are bundled; never loaded from a CDN.
+
+@font-face {
+	font-family: Inter;
+	font-style: normal;
+	font-weight: 100 900;
+	font-display: swap;
+	src: url(./fonts/inter-latin-wght.woff2) format("woff2");
+}
+
+@font-face {
+	font-family: "Space Grotesk";
+	font-style: normal;
+	font-weight: 300 700;
+	font-display: swap;
+	src: url(./fonts/space-grotesk-latin-wght.woff2) format("woff2");
+}
+
+.wps-ai-admin {
+	--wps-ai-accent: #4b32e0;
+	--wps-ai-accent-dark: #3a22c4;
+	--wps-ai-accent-soft: #eeebff;
+	--wps-ai-highlight: #ffb547;
+	--wps-ai-text: #1d2327;
+	--wps-ai-muted: #50575e;
+	--wps-ai-border: #e4e4ec;
+	--wps-ai-page: #f5f5f9;
+	--wps-ai-ok: #0f7b4d;
+	--wps-ai-warn: #b26200;
+	--wps-ai-font:
+		inter,
+		-apple-system,
+		blinkmacsystemfont,
+		"Segoe UI",
+		roboto,
+		oxygen-sans,
+		ubuntu,
+		cantarell,
+		"Helvetica Neue",
+		sans-serif;
+	--wps-ai-font-heading: "Space Grotesk", var(--wps-ai-font);
+
+	// Cancel #wpcontent's left padding: the header runs edge to edge.
+	margin-left: -20px;
+	min-height: calc(100vh - 32px);
+	background: var(--wps-ai-page);
+	color: var(--wps-ai-text);
+	font-family: var(--wps-ai-font);
+	font-size: 14px;
+	line-height: 1.5;
+
+	a:focus-visible,
+	button:focus-visible,
+	input:focus-visible,
+	select:focus-visible,
+	textarea:focus-visible,
+	[tabindex]:focus-visible {
+		outline: 2px solid var(--wps-ai-highlight);
+		outline-offset: 1px;
+		box-shadow: 0 0 0 1px var(--wps-ai-text);
+	}
+}
+
+.wps-ai-admin__header {
+	padding: 20px 32px 0;
+	border-bottom: 1px solid var(--wps-ai-border);
+	background: #fff;
+}
+
+.wps-ai-admin__brand-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px;
+}
+
+.wps-ai-admin__brand {
+	font-family: var(--wps-ai-font-heading);
+	font-size: 20px;
+	font-weight: 700;
+	letter-spacing: -0.01em;
+}
+
+.wps-ai-admin__pill {
+	padding: 3px 10px;
+	border-radius: 999px;
+	background: var(--wps-ai-accent-soft);
+	color: var(--wps-ai-accent);
+	font-size: 12px;
+	font-weight: 600;
+}
+
+.wps-ai-admin__status {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0 0 0 auto;
+	color: #3c434a;
+	font-size: 13px;
+}
+
+.wps-ai-admin__dot {
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: #8c8f94;
+
+	&--ready {
+		background: var(--wps-ai-ok);
+	}
+
+	&--attention {
+		background: var(--wps-ai-warn);
+	}
+}
+
+.wps-ai-admin__tabs {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	margin-top: 14px;
+	font-size: 14px;
+}
+
+.wps-ai-admin__tab {
+	padding: 10px 14px;
+	border-bottom: 2px solid transparent;
+	color: var(--wps-ai-muted);
+	text-decoration: none;
+
+	&:hover {
+		color: var(--wps-ai-accent-dark);
+	}
+
+	&[aria-current="page"] {
+		border-bottom-color: var(--wps-ai-accent);
+		color: var(--wps-ai-accent);
+		font-weight: 600;
+	}
+}
+
+.wps-ai-admin__content {
+	display: flex;
+	flex-direction: column;
+	gap: 24px;
+	box-sizing: border-box;
+	max-width: 1200px;
+	padding: 32px;
+}
+
+.wps-ai-admin__title {
+	margin: 0;
+	padding: 0;
+	font-family: var(--wps-ai-font-heading);
+	font-size: 32px;
+	line-height: 1.2;
+	letter-spacing: -0.02em;
+}
+
+.wps-ai-admin .wps-ai-admin__card {
+	border: 1px solid var(--wps-ai-border);
+	border-radius: 12px;
+	box-shadow: none;
+}
+
+.wps-ai-admin__placeholder {
+	margin: 0;
+	color: var(--wps-ai-muted);
+	font-size: 15px;
+}
+
+@media (max-width: 782px) {
+
+	.wps-ai-admin {
+		margin-left: -10px;
+	}
+
+	.wps-ai-admin__header {
+		padding: 16px 16px 0;
+	}
+
+	.wps-ai-admin__content {
+		padding: 24px 16px;
+	}
+
+	.wps-ai-admin__status {
+		flex-basis: 100%;
+		margin-left: 0;
+	}
+
+	.wps-ai-admin__tab {
+		padding: 10px;
+	}
+
+	.wps-ai-admin__title {
+		font-size: 26px;
+	}
+}

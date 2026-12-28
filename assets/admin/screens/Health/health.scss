@@ -1,0 +1,294 @@
+// Health screen. Tokens are the shell's CSS variables (admin.scss).
+
+.wps-ai-admin {
+
+	.wps-ai-health__last {
+		color: var(--wps-ai-muted);
+		font-size: 13px;
+	}
+
+	.wps-ai-health__rerun.components-button {
+		height: 44px;
+		padding: 0 18px;
+		border-radius: 8px;
+		font-weight: 600;
+	}
+
+	.wps-ai-health__loading {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		margin: 0;
+		color: var(--wps-ai-muted);
+	}
+
+	.wps-ai-score {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 16px;
+		padding: 20px 24px;
+		border-radius: 12px;
+		background: #1d1b3a;
+		color: #fff;
+
+		&--fail {
+			box-shadow: inset 6px 0 0 #e65054;
+		}
+
+		&--warn {
+			box-shadow: inset 6px 0 0 var(--wps-ai-highlight);
+		}
+	}
+
+	.wps-ai-score__number {
+		font-family: var(--wps-ai-font-heading);
+		font-size: 40px;
+		font-weight: 700;
+		line-height: 1;
+	}
+
+	.wps-ai-score__total {
+		color: #9c98c8;
+		font-size: 24px;
+	}
+
+	.wps-ai-score__text {
+		flex: 1 1 300px;
+	}
+
+	.wps-ai-score__title {
+		margin: 0;
+		font-size: 16px;
+		font-weight: 600;
+	}
+
+	.wps-ai-score__detail {
+		margin: 2px 0 0;
+		color: #d6d3f0;
+		font-size: 14px;
+	}
+
+	.wps-ai-checks {
+		overflow: hidden;
+		border: 1px solid var(--wps-ai-border);
+		border-radius: 12px;
+		background: #fff;
+	}
+
+	.wps-ai-checks__list {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.wps-ai-check {
+		display: flex;
+		align-items: flex-start;
+		gap: 14px;
+		margin: 0;
+		padding: 16px 24px;
+		border-bottom: 1px solid #efeff4;
+
+		&:last-child {
+			border-bottom: 0;
+		}
+	}
+
+	.wps-ai-status-icon {
+		display: flex;
+		flex: 0 0 28px;
+		align-items: center;
+		justify-content: center;
+		height: 28px;
+		border-radius: 50%;
+		font-weight: 700;
+
+		&--pass {
+			background: #e7f6ee;
+			color: #0b5e3a;
+		}
+
+		&--warn {
+			background: #fff1d6;
+			color: #7a4a00;
+		}
+
+		&--fail {
+			background: #fce8e8;
+			color: #a12424;
+		}
+
+		&--untested {
+			background: #f0f0f3;
+			color: var(--wps-ai-muted);
+		}
+	}
+
+	.wps-ai-check__body {
+		flex: 1 1 auto;
+		min-width: 0;
+	}
+
+	.wps-ai-check__title {
+		margin: 0;
+		font-size: 15px;
+		font-weight: 600;
+	}
+
+	.wps-ai-check__message {
+		margin: 4px 0 0;
+		color: var(--wps-ai-muted);
+		font-size: 14px;
+		line-height: 1.5;
+	}
+
+	.wps-ai-fix {
+		margin-top: 12px;
+		padding: 14px 16px;
+		border: 1px solid var(--wps-ai-border);
+		border-radius: 10px;
+		background: #fafafc;
+		font-size: 14px;
+		line-height: 1.6;
+	}
+
+	.wps-ai-fix__text {
+		margin: 0;
+	}
+
+	.wps-ai-fix__detail {
+		margin-top: 12px;
+	}
+
+	.wps-ai-fix__detail-title {
+		margin: 0;
+		font-weight: 600;
+	}
+
+	.wps-ai-fix__detail-text {
+		margin: 2px 0 0;
+	}
+
+	.wps-ai-fix__action.components-button {
+		margin-top: 10px;
+	}
+
+	.wps-ai-fix__code {
+		margin: 6px 0 0;
+		padding: 10px 12px;
+		border-radius: 8px;
+		background: #1d1b3a;
+		color: #fff;
+		font-family: ui-monospace, menlo, monospace;
+		font-size: 13px;
+		white-space: pre-wrap;
+		overflow-wrap: anywhere;
+
+		code {
+			padding: 0;
+			background: none;
+			color: inherit;
+			font: inherit;
+		}
+	}
+
+	.wps-ai-code {
+		padding: 1px 5px;
+		border-radius: 4px;
+		background: var(--wps-ai-accent-soft);
+		color: var(--wps-ai-accent-dark);
+		font-size: 13px;
+		overflow-wrap: anywhere;
+	}
+
+	.wps-ai-outside {
+		padding: 24px;
+		border: 1px dashed #b9b2f0;
+		border-radius: 12px;
+		background: #fff;
+	}
+
+	.wps-ai-outside__head {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 20px;
+	}
+
+	.wps-ai-outside__result:not(:empty) {
+		margin-top: 20px;
+	}
+
+	.wps-ai-outside__text {
+		flex: 1 1 420px;
+	}
+
+	.wps-ai-outside__title {
+		margin: 0;
+		font-family: var(--wps-ai-font-heading);
+		font-size: 20px;
+	}
+
+	.wps-ai-outside__badge {
+		padding: 3px 9px;
+		border-radius: 999px;
+		background: #f0f0f4;
+		color: var(--wps-ai-muted);
+		font-family: var(--wps-ai-font);
+		font-size: 12px;
+		font-weight: 600;
+		vertical-align: middle;
+	}
+
+	.wps-ai-outside__desc {
+		margin: 6px 0 0;
+		color: var(--wps-ai-muted);
+		font-size: 14px;
+		line-height: 1.5;
+	}
+
+	.wps-ai-outside__action {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-end;
+		gap: 6px;
+
+		.components-button {
+			height: 44px;
+			padding: 0 18px;
+			border-radius: 8px;
+			font-weight: 600;
+		}
+
+		.components-button[aria-disabled="true"] {
+			background: #f0f0f4;
+			box-shadow: inset 0 0 0 1px #c9c9d6;
+			color: var(--wps-ai-muted);
+			cursor: not-allowed;
+		}
+	}
+
+	.wps-ai-outside__soon {
+		color: var(--wps-ai-muted);
+		font-size: 13px;
+	}
+}
+
+@media (max-width: 782px) {
+
+	.wps-ai-admin {
+
+		.wps-ai-check {
+			padding: 16px;
+		}
+
+		.wps-ai-outside {
+			padding: 16px;
+		}
+
+		.wps-ai-outside__action {
+			align-items: flex-start;
+		}
+	}
+}

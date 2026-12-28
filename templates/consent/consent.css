@@ -1,0 +1,257 @@
+/* Consent screen (standalone page). Tokens: docs/ARCHITECTURE.md, section 13. */
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+body.wps-ai-consent {
+	margin: 0;
+	background: #f0f0f1;
+	color: #1d2327;
+	font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+	font-size: 14px;
+	line-height: 1.5;
+}
+
+.wps-ai-consent a {
+	color: #4b32e0;
+}
+
+.wps-ai-consent a:hover {
+	color: #3a22c4;
+}
+
+.wps-ai-consent a:focus-visible,
+.wps-ai-consent button:focus-visible {
+	outline: 2px solid #ffb547;
+	outline-offset: 1px;
+	box-shadow: 0 0 0 1px #1d2327;
+}
+
+.wps-ai-consent .screen-reader-text {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	border: 0;
+	white-space: nowrap;
+}
+
+.wps-ai-consent__page {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 20px;
+	min-height: 100vh;
+	padding: 56px 16px;
+}
+
+.wps-ai-consent__site,
+.wps-ai-consent__signed-in {
+	margin: 0;
+	color: #50575e;
+	font-size: 14px;
+	text-align: center;
+}
+
+.wps-ai-consent__secured {
+	margin: 0;
+	color: #646970;
+	font-size: 12px;
+}
+
+.wps-ai-consent__card {
+	width: 100%;
+	max-width: 480px;
+	overflow: hidden;
+	border-radius: 16px;
+	background: #fff;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 8px 24px rgba(29, 27, 58, 0.08);
+}
+
+.wps-ai-consent__card--message {
+	padding: 28px 24px;
+	text-align: center;
+}
+
+.wps-ai-consent__card--message h1 {
+	margin: 0 0 10px;
+	font-size: 20px;
+}
+
+.wps-ai-consent__card--message p {
+	margin: 0;
+	color: #50575e;
+}
+
+.wps-ai-consent h1 {
+	font-family: "Space Grotesk", Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+	font-weight: 600;
+	letter-spacing: -0.01em;
+}
+
+.wps-ai-consent__header {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 20px 28px;
+	background: #1d1b3a;
+	color: #fff;
+}
+
+.wps-ai-consent__brand {
+	font-family: "Space Grotesk", Inter, sans-serif;
+	font-size: 15px;
+	font-weight: 600;
+}
+
+.wps-ai-consent__kind {
+	margin-left: auto;
+	color: #d6d3f0;
+	font-size: 12px;
+}
+
+.wps-ai-consent__body {
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+	padding: 28px;
+}
+
+.wps-ai-consent__intro {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.wps-ai-consent__intro h1 {
+	margin: 0;
+	font-size: 24px;
+	line-height: 1.25;
+	overflow-wrap: anywhere;
+}
+
+.wps-ai-consent__chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	font-size: 13px;
+}
+
+.wps-ai-consent__chip {
+	padding: 4px 10px;
+	border-radius: 999px;
+	background: #f0f0f4;
+	color: #3c434a;
+	overflow-wrap: anywhere;
+}
+
+.wps-ai-consent__chip--verified {
+	background: #e7f6ee;
+	color: #0b5e3a;
+	font-weight: 500;
+}
+
+.wps-ai-consent__chip--unverified {
+	background: #fff1d6;
+	color: #8a5300;
+	font-weight: 500;
+}
+
+.wps-ai-consent__scopes {
+	margin: 0;
+	padding: 0;
+	border: 1px solid #e4e4ec;
+	border-radius: 12px;
+	list-style: none;
+}
+
+.wps-ai-consent__scopes li {
+	display: flex;
+	gap: 12px;
+	padding: 14px 16px;
+}
+
+.wps-ai-consent__scopes li + li {
+	border-top: 1px solid #e4e4ec;
+}
+
+.wps-ai-consent__letter {
+	display: flex;
+	flex: 0 0 24px;
+	align-items: center;
+	justify-content: center;
+	height: 24px;
+	border-radius: 6px;
+	background: #eeebff;
+	color: #4b32e0;
+	font-size: 13px;
+	font-weight: 700;
+}
+
+.wps-ai-consent__scope-title {
+	font-weight: 600;
+}
+
+.wps-ai-consent__scope-detail {
+	margin-top: 2px;
+	color: #50575e;
+	font-size: 13px;
+	line-height: 1.45;
+}
+
+.wps-ai-consent__note,
+.wps-ai-consent__footer {
+	margin: 0;
+	color: #50575e;
+	font-size: 13px;
+}
+
+.wps-ai-consent__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	margin: 0;
+}
+
+.wps-ai-consent__button {
+	flex: 1 1 140px;
+	height: 48px;
+	border: 1px solid #c9c9d6;
+	border-radius: 10px;
+	background: #fff;
+	color: #1d2327;
+	font: 600 15px Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+	cursor: pointer;
+}
+
+.wps-ai-consent__button--primary {
+	border-color: #4b32e0;
+	background: #4b32e0;
+	color: #fff;
+}
+
+.wps-ai-consent__button--primary:hover {
+	border-color: #3a22c4;
+	background: #3a22c4;
+}
+
+@media (max-width: 480px) {
+	.wps-ai-consent__page {
+		padding: 24px 12px;
+	}
+
+	.wps-ai-consent__header,
+	.wps-ai-consent__body {
+		padding-right: 20px;
+		padding-left: 20px;
+	}
+
+	.wps-ai-consent__intro h1 {
+		font-size: 20px;
+	}
+}

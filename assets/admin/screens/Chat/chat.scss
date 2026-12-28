@@ -1,0 +1,160 @@
+// Chat screen. Tokens are the shell's CSS variables (admin.scss).
+
+.wps-ai-admin {
+
+	.wps-ai-chat__loading {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		color: var(--wps-ai-muted);
+	}
+
+	.wps-ai-chat__setup {
+		padding: 20px 24px;
+		border: 1px solid var(--wps-ai-border);
+		border-radius: 12px;
+		background: #fff;
+
+		h2 {
+			margin-top: 0;
+			font-size: 16px;
+		}
+	}
+
+	.wps-ai-chat__setup-links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+	}
+
+	.wps-ai-chat {
+		display: grid;
+		gap: 16px;
+		padding: 20px 24px;
+		border: 1px solid var(--wps-ai-border);
+		border-radius: 12px;
+		background: #fff;
+	}
+
+	.wps-ai-chat__log {
+		display: grid;
+		gap: 12px;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.wps-ai-chat__turn {
+		display: grid;
+		gap: 6px;
+		margin: 0;
+		max-width: 80%;
+
+		&.is-user {
+			justify-self: end;
+
+			.wps-ai-chat__bubble {
+				background: var(--wps-ai-accent);
+				color: #fff;
+			}
+		}
+
+		&.is-assistant {
+			justify-self: start;
+
+			// Replies are paragraphs and lists (Markdown.js), not preformatted text.
+			.wps-ai-chat__bubble {
+				white-space: normal;
+
+				p,
+				ul,
+				ol {
+					margin: 0 0 8px;
+				}
+
+				ul,
+				ol {
+					padding-left: 20px;
+				}
+
+				> :last-child {
+					margin-bottom: 0;
+				}
+
+				code {
+					padding: 1px 4px;
+					border-radius: 4px;
+					background: rgba(0, 0, 0, 0.06);
+					font-size: 0.9em;
+				}
+
+				pre {
+					margin: 0 0 8px;
+					padding: 8px 10px;
+					border-radius: 6px;
+					background: rgba(0, 0, 0, 0.06);
+					white-space: pre;
+					overflow-x: auto;
+
+					code {
+						padding: 0;
+						background: none;
+					}
+				}
+			}
+		}
+	}
+
+	.wps-ai-chat__bubble {
+		padding: 10px 14px;
+		border-radius: 12px;
+		background: var(--wps-ai-page);
+		white-space: pre-wrap;
+		overflow-wrap: anywhere;
+	}
+
+	.wps-ai-chat__actions {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		font-size: 13px;
+		color: var(--wps-ai-muted);
+	}
+
+	.wps-ai-chat__form {
+		display: grid;
+		gap: 8px;
+		justify-items: start;
+
+		.components-base-control {
+			width: 100%;
+		}
+	}
+
+	@media (max-width: 600px) {
+
+		.wps-ai-chat__turn {
+			max-width: 100%;
+		}
+	}
+
+	.wps-ai-chat__status {
+		display: inline-block;
+		padding: 1px 8px;
+		border-radius: 999px;
+		background: #fde8e8;
+		color: #a4161a;
+		font-size: 12px;
+		font-weight: 600;
+
+		&.is-ok {
+			background: #e5f5ec;
+			color: #0b6b36;
+		}
+
+		&.is-pending {
+			background: #fff4dc;
+			color: #7a4b00;
+		}
+	}
+}

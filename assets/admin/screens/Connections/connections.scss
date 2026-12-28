@@ -1,0 +1,210 @@
+// Connections screen and the shared table.
+// Tokens are the shell's CSS variables (admin.scss).
+
+.wps-ai-admin {
+
+	.wps-ai-page-header {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-end;
+		gap: 16px;
+	}
+
+	.wps-ai-page-header__text {
+		flex: 1 1 400px;
+	}
+
+	.wps-ai-page-header__action.components-button {
+		height: 44px;
+		padding: 0 18px;
+		border-radius: 8px;
+		font-weight: 600;
+	}
+
+	.wps-ai-notice:focus {
+		outline: none;
+	}
+
+	.wps-ai-section {
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+	}
+
+	.wps-ai-section__title {
+		margin: 0;
+		font-size: 16px;
+		font-weight: 600;
+	}
+
+	.wps-ai-section__sub {
+		color: var(--wps-ai-muted);
+		font-weight: 400;
+	}
+
+	.wps-ai-section__note {
+		margin: 0;
+		color: var(--wps-ai-muted);
+		font-size: 13px;
+		line-height: 1.5;
+	}
+
+	.wps-ai-table-wrap {
+		overflow-x: auto;
+		border-radius: 12px;
+	}
+
+	.wps-ai-table {
+		width: 100%;
+		min-width: 760px;
+		border: 1px solid var(--wps-ai-border);
+		border-radius: 12px;
+		border-spacing: 0;
+		border-collapse: separate;
+		background: #fff;
+		font-size: 14px;
+		text-align: left;
+
+		th,
+		td {
+			padding: 14px 16px;
+			border-bottom: 1px solid var(--wps-ai-border);
+			vertical-align: middle;
+		}
+
+		thead th {
+			padding: 12px 16px;
+			background: #fafafc;
+			color: var(--wps-ai-muted);
+			font-size: 13px;
+			font-weight: 600;
+
+			&:first-child {
+				border-top-left-radius: 12px;
+			}
+
+			&:last-child {
+				border-top-right-radius: 12px;
+			}
+		}
+
+		tbody th {
+			font-weight: 400;
+		}
+
+		tbody td {
+			color: #3c434a;
+		}
+
+		tbody tr:last-child th,
+		tbody tr:last-child td {
+			border-bottom: 0;
+		}
+
+		.is-right {
+			text-align: right;
+		}
+	}
+
+	.wps-ai-name-cell {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+	}
+
+	.wps-ai-tile {
+		display: flex;
+		flex: 0 0 36px;
+		align-items: center;
+		justify-content: center;
+		height: 36px;
+		border-radius: 10px;
+		font-weight: 700;
+
+		&--mono {
+			font-family: ui-monospace, menlo, monospace;
+		}
+	}
+
+	.wps-ai-name-cell__text {
+		display: flex;
+		flex-direction: column;
+	}
+
+	.wps-ai-name-cell__name {
+		color: var(--wps-ai-text);
+		font-weight: 600;
+	}
+
+	.wps-ai-name-cell__detail {
+		color: var(--wps-ai-muted);
+		font-size: 13px;
+	}
+
+	.wps-ai-pills {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 6px;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.wps-ai-pill {
+		margin: 0;
+		padding: 3px 9px;
+		border-radius: 999px;
+		background: var(--wps-ai-accent-soft);
+		color: var(--wps-ai-accent-dark);
+		font-size: 12px;
+		font-weight: 600;
+
+		&--admin,
+		&--customers {
+			background: #fff4e0;
+			color: #7a4100;
+		}
+	}
+
+	.wps-ai-revoke.components-button {
+		height: 36px;
+		padding: 0 14px;
+		border-radius: 8px;
+		box-shadow: inset 0 0 0 1px #e3b4ae;
+		color: #b42318;
+		font-size: 13px;
+		font-weight: 600;
+
+		&:hover:not(:disabled) {
+			background: #fef3f2;
+			box-shadow: inset 0 0 0 1px #b42318;
+			color: #912018;
+		}
+	}
+
+	.wps-ai-empty {
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+		padding: 24px;
+		border: 1px dashed #c9c9d6;
+		border-radius: 12px;
+		background: #fff;
+		font-size: 14px;
+	}
+
+	.wps-ai-empty__title {
+		margin: 0;
+		font-weight: 600;
+	}
+}
+
+.wps-ai-modal {
+
+	.wps-ai-modal__actions {
+		display: flex;
+		justify-content: flex-end;
+		gap: 8px;
+		margin-top: 16px;
+	}
+}

@@ -1,0 +1,102 @@
+// Approvals screen. Tokens are the shell's CSS variables (admin.scss).
+
+.wps-ai-admin {
+
+	.wps-ai-approvals__loading {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		color: var(--wps-ai-muted);
+	}
+
+	.wps-ai-approvals__count {
+		margin: 0 0 8px;
+		font-size: 14px;
+		color: var(--wps-ai-muted);
+	}
+
+	.wps-ai-approvals__empty {
+		color: var(--wps-ai-muted);
+	}
+
+	.wps-ai-approvals__summary,
+	.wps-ai-approvals__meta {
+		display: block;
+		color: var(--wps-ai-muted);
+		font-size: 13px;
+	}
+
+	.wps-ai-approvals__status {
+		display: inline-block;
+		padding: 2px 8px;
+		border-radius: 999px;
+		background: #f0f0f1;
+		font-size: 12px;
+		font-weight: 600;
+		white-space: nowrap;
+
+		&.is-pending,
+		&.is-running {
+			background: #fff4dc;
+			color: #7a4b00;
+		}
+
+		&.is-approved {
+			background: #e5f5ec;
+			color: #0b6b36;
+		}
+
+		&.is-failed,
+		&.is-denied {
+			background: #fde8e8;
+			color: #a4161a;
+		}
+	}
+
+	.wps-ai-approvals__buttons,
+	.wps-ai-approvals__modal-buttons {
+		display: inline-flex;
+		flex-wrap: wrap;
+		gap: 8px;
+	}
+
+	.wps-ai-approvals__modal-buttons {
+		display: flex;
+		justify-content: flex-end;
+		margin-top: 16px;
+	}
+
+	.wps-ai-approvals__request {
+		margin-top: 4px;
+		font-size: 13px;
+
+		summary {
+			cursor: pointer;
+			color: var(--wp-admin-theme-color, #2271b1);
+		}
+	}
+
+	.wps-ai-approvals__request pre,
+	.wps-ai-approvals__request-text {
+		max-height: 240px;
+		margin: 4px 0 0;
+		padding: 8px;
+		overflow: auto;
+		background: #f6f7f7;
+		border-radius: 4px;
+		font-size: 12px;
+		white-space: pre-wrap;
+		overflow-wrap: anywhere;
+	}
+
+	.wps-ai-approvals__request-label {
+		margin-bottom: 0;
+	}
+
+	.wps-ai-approvals__pages {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		margin-top: 16px;
+	}
+}
